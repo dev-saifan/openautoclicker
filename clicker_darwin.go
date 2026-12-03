@@ -7,9 +7,10 @@ package main
 #include <CoreGraphics/CoreGraphics.h>
 
 static void post_mouse_click(int btn) {
+    CGPoint pos = {0, 0};
     CGEventRef locEvent = CGEventCreate(NULL);
-    CGPoint pos = CGEventGetLocation(locEvent);
     if (locEvent != NULL) {
+        pos = CGEventGetLocation(locEvent);
         CFRelease(locEvent);
     }
 
@@ -41,8 +42,6 @@ static void post_mouse_click(int btn) {
 }
 */
 import "C"
-
-import "errors"
 
 func sendClick(button string) error {
 	var btnCode C.int
